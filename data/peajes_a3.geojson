@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "peajes_a3",
+"xy_coordinate_resolution": 1e-07,
+"features": [
+{ "type": "Feature", "properties": { "plano": "A3", "codigo": "PE", "nombre": "Peajes existentes (2013)", "tipo": "simbolo_historico", "fecha_plano": "2013-06", "metodo": "Centro gráfico de componente de color del raster aislado; tolerancia RGB 30", "color": "#161616", "estado": "Ubicación gráfica aproximada; clasificación histórica, no localización de precisión ni vigencia comprobada" }, "geometry": { "type": "Point", "coordinates": [ -76.4400895, 3.5588233 ] } },
+{ "type": "Feature", "properties": { "plano": "A3", "codigo": "PE", "nombre": "Peajes existentes (2013)", "tipo": "simbolo_historico", "fecha_plano": "2013-06", "metodo": "Centro gráfico de componente de color del raster aislado; tolerancia RGB 30", "color": "#161616", "estado": "Ubicación gráfica aproximada; clasificación histórica, no localización de precisión ni vigencia comprobada" }, "geometry": { "type": "Point", "coordinates": [ -76.3512091, 3.5218456 ] } },
+{ "type": "Feature", "properties": { "plano": "A3", "codigo": "PE", "nombre": "Peajes existentes (2013)", "tipo": "simbolo_historico", "fecha_plano": "2013-06", "metodo": "Centro gráfico de componente de color del raster aislado; tolerancia RGB 30", "color": "#161616", "estado": "Ubicación gráfica aproximada; clasificación histórica, no localización de precisión ni vigencia comprobada" }, "geometry": { "type": "Point", "coordinates": [ -76.4613538, 3.4969078 ] } },
+{ "type": "Feature", "properties": { "plano": "A3", "codigo": "PP", "nombre": "Peajes propuestos (2013)", "tipo": "simbolo_propuesto", "fecha_plano": "2013-06", "metodo": "Centro gráfico de componente de color del raster aislado; tolerancia RGB 30", "color": "#8400A8", "estado": "Ubicación gráfica aproximada; clasificación histórica, no localización de precisión ni vigencia comprobada" }, "geometry": { "type": "Point", "coordinates": [ -76.3807283, 3.6443631 ] } },
+{ "type": "Feature", "properties": { "plano": "A3", "codigo": "PP", "nombre": "Peajes propuestos (2013)", "tipo": "simbolo_propuesto", "fecha_plano": "2013-06", "metodo": "Centro gráfico de componente de color del raster aislado; tolerancia RGB 30", "color": "#8400A8", "estado": "Ubicación gráfica aproximada; clasificación histórica, no localización de precisión ni vigencia comprobada" }, "geometry": { "type": "Point", "coordinates": [ -76.4610131, 3.6300062 ] } }
+]
+}

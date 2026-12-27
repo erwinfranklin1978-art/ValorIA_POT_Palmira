@@ -1,0 +1,11 @@
+{
+"type": "FeatureCollection",
+"name": "marcos_fuente_movilidad",
+"xy_coordinate_resolution": 1e-07,
+"features": [
+{ "type": "Feature", "properties": { "plano": "A3", "escala": "1:75.000", "fecha_plano": "2013-06", "nota": "Marco cartográfico de la fuente; no límite territorial ni garantía de cobertura exhaustiva" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.56695, 3.37101 ], [ -75.87594, 3.3704 ], [ -75.87547, 3.72844 ], [ -76.56675, 3.72911 ], [ -76.56695, 3.37101 ] ] ] } },
+{ "type": "Feature", "properties": { "plano": "A28", "escala": "1:12.500", "fecha_plano": "2012-12", "nota": "Marco cartográfico de la fuente; no límite territorial ni garantía de cobertura exhaustiva" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.33569, 3.49956 ], [ -76.24203, 3.49949 ], [ -76.24197, 3.56551 ], [ -76.33564, 3.56559 ], [ -76.33569, 3.49956 ] ] ] } },
+{ "type": "Feature", "properties": { "plano": "A29", "escala": "1:12.500", "fecha_plano": "2013-06", "nota": "Marco cartográfico de la fuente; no límite territorial ni garantía de cobertura exhaustiva" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.33954, 3.49895 ], [ -76.24587, 3.49887 ], [ -76.24582, 3.5649 ], [ -76.33948, 3.56498 ], [ -76.33954, 3.49895 ] ] ] } },
+{ "type": "Feature", "properties": { "plano": "A30", "escala": "1:12.500", "fecha_plano": "2013-06", "nota": "Marco cartográfico de la fuente; no límite territorial ni garantía de cobertura exhaustiva" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.34037, 3.50126 ], [ -76.24671, 3.50118 ], [ -76.24665, 3.5672 ], [ -76.34032, 3.56728 ], [ -76.34037, 3.50126 ] ] ] } }
+]
+}

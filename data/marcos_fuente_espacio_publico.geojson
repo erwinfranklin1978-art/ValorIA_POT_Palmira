@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "marcos_fuente_espacio_publico",
+"xy_coordinate_resolution": 1e-09,
+"features": [
+{ "type": "Feature", "properties": { "plano": "A27", "fecha_plano": "2013-06", "escala": "1:12.500", "nota": "Marco de fuente; no límite territorial ni garantía de exhaustividad" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.34017, 3.49992 ], [ -76.24651, 3.49984 ], [ -76.24645, 3.56586 ], [ -76.34012, 3.56594 ], [ -76.34017, 3.49992 ] ] ] } },
+{ "type": "Feature", "properties": { "plano": "A32", "fecha_plano": "2013-06", "escala": "1:12.500", "nota": "Marco de fuente; no límite territorial ni garantía de exhaustividad" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -76.34348, 3.49849 ], [ -76.24982, 3.49841 ], [ -76.24976, 3.56444 ], [ -76.34343, 3.56452 ], [ -76.34348, 3.49849 ] ] ] } }
+]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ValorIA Palmira: observatorio territorial, consulta cartográfica preliminar y análisis de predios en el navegador">
+<title>ValorIA · Geoportal Palmira</title>
+<link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
+<link rel="stylesheet" href="assets/styles.css">
+<script defer src="assets/vendor/maplibre-gl.js"></script>
+<script defer src="assets/vendor/turf.min.js"></script>
+<script defer src="assets/vendor/proj4.js"></script>
+<script defer src="assets/vendor/jspdf.umd.min.js"></script>
+<script defer src="assets/vendor/jspdf.plugin.autotable.min.js"></script>
+<script defer src="assets/js/core.js"></script>
+<script defer src="assets/js/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="brand-mark" aria-hidden="true"><svg width="31" height="31" viewBox="0 0 32 32"><path fill="#73d6bf" d="M4 6h7l5 15 5-15h7L19 28h-6z"/><circle cx="25" cy="5" r="3" fill="#d5f4e8"/></svg></div><div><strong>ValorIA<span> / Palmira</span></strong><small>Observatorio territorial</small></div></div>
+  <nav class="modes" aria-label="Modos de visualización"><button class="mode active" data-mode="norm" aria-pressed="true">Normativa</button><button class="mode" data-mode="econ" aria-pressed="false">Economía histórica</button><button class="mode" data-mode="3d" aria-pressed="false">Potencial 3D</button></nav>
+  <button id="about" class="button ghost" title="Fuentes, metodología y alcance">Fuentes y alcance</button>
+</header>
+<div class="notice"><span class="dot"></span><strong>Consulta preliminar</strong><span>Cartografía reconstruida · POT histórico · Mercado en recolección</span><span class="version">R09 · 25 documentos enlazados</span></div>
+<main class="workspace" id="workspace">
+ <aside class="sidebar left" id="left">
+  <div class="panel-head"><div><h1>Capas y herramientas</h1><p>Selecciona temas superpuestos.</p></div><button class="icon-btn" id="hide-left" title="Ocultar panel">‹</button></div>
+  <div class="panel-scroll">
+    <section class="section search-section"><label for="search">Buscar barrio o sector</label><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" placeholder="Ej. La Alameda, S03" autocomplete="off"></div><div id="search-results" class="results" hidden></div></section>
+    <section class="section"><h2>Predio privado</h2><label for="crs">Sistema de coordenadas del archivo</label><select id="crs"><option value="EPSG:4326">WGS 84 · EPSG:4326</option><option value="EPSG:3115">MAGNA Colombia Oeste · 3115</option><option value="EPSG:9377">MAGNA Origen Nacional · 9377</option><option value="EPSG:4686">MAGNA-SIRGAS · 4686</option><option value="EPSG:3857">Web Mercator · 3857</option></select><label for="file" id="drop" class="drop"><span>⇧</span><strong>Cargar GeoJSON</strong><small>Arrastra o selecciona · máx. 10 MB</small></label><input id="file" type="file" accept=".geojson,.json,application/geo+json,application/json" hidden><div class="button-row"><button id="draw" class="button outline">Dibujar predio</button><button id="clear" class="button outline">Limpiar</button></div><p class="small">No se sube el archivo. Se descartan sus atributos y se utiliza solo la geometría. Máximo 10.000 vértices.</p></section>
+    <section id="econ-tools" class="section" hidden><h2>Referencia económica</h2><label for="economic-theme">Representación</label><select id="economic-theme"><option value="ZHG">Zonas geoeconómicas 2022</option><option value="BVAL">Promedio histórico por barrio</option><option value="CAT">Densidad catastral 2024</option></select><p class="small">Valor unitario registrado, no precio de oferta ni valor comercial actual; naturaleza y moneda por confirmar.</p><div class="subtle">Ofertas: <b>en recolección</b>. AVM sin estimaciones.</div></section>
+    <section id="three-tools" class="section" hidden><h2>Referencia documental 3D</h2><label for="usage">Uso de referencia</label><select id="usage"><option value="otros">Otros usos</option><option value="unifamiliar">Vivienda unifamiliar</option><option value="multifamiliar">Vivienda multifamiliar</option></select><label for="floorheight">Altura ilustrativa por piso <output id="floor-value">3,0 m</output></label><input type="range" id="floorheight" min="2.5" max="4" step=".25" value="3"><p class="small">Extrusión de sectores, no edificios ni derechos adquiridos. Solo donde la ficha contiene pisos aprovechables como referencia textual; ND sin extrusión.</p></section>
+    <section class="section layer-section"><div class="section-row"><h2>Capas</h2><button id="reset-layers" class="link-button">Restablecer</button></div><div id="layer-list"></div></section>
+    <section class="section"><h2>Mapa base</h2><label class="checkline"><input type="checkbox" id="osm"> OpenStreetMap</label><p class="small">Opcional. Al activarlo el proveedor recibe solicitudes de teselas del área visible.</p><label class="checkline"><input type="checkbox" id="labels" checked> Nombres de barrios</label></section>
+
+  </div>
+ </aside>
+ <section class="map-wrap" aria-label="Mapa interactivo">
+  <div id="map"></div>
+  <div class="map-toolbar"><button id="show-left" class="map-button hidden-button" title="Mostrar capas">☰ Capas</button><button id="reset-view" class="map-button">Vista Palmira</button><button id="show-right" class="map-button hidden-button" title="Mostrar consulta">Consulta ›</button></div>
+  <div id="draw-tools" class="draw-tools" hidden><b>Dibuja los vértices con clics</b><button id="undo" class="map-button">Deshacer</button><button id="finish" class="map-button primary">Cerrar polígono</button><button id="cancel" class="map-button">Cancelar</button></div>
+  <div id="guide" class="guide">Haz clic en el mapa para consultar un punto o carga un predio.</div>
+  <div id="hover" class="hover-box" hidden></div>
+  <div class="map-legend"><div class="legend-head"><b>Leyenda</b><button id="legend-toggle" class="icon-btn" aria-label="Mostrar u ocultar leyenda">−</button></div><div id="legend" class="legend-scroll"></div></div>
+  <div id="map-status" role="status" aria-live="polite" class="map-status">Inicializando cartografía…</div>
+ </section>
+ <aside class="sidebar right" id="right">
+  <div class="panel-head"><div><h1>Consulta territorial</h1><p>Resultados y reporte preliminar</p></div><button id="hide-right" class="icon-btn" title="Ocultar consulta">›</button></div>
+  <div class="panel-scroll output-scroll">
+   <section id="consult-summary" class="section"><div class="empty"><div class="empty-icon">⌖</div><h2>Selecciona una ubicación</h2><p>Consulta con un clic, busca un barrio o carga un polígono para calcular cruces de superficie.</p></div></section>
+   <section id="consult-results" class="section" hidden></section>
+   <section id="doc-results" class="section" hidden></section>
+   <section class="section note-section"><h2>Alcance</h2><p>Las intersecciones son aproximaciones cartográficas. Una zona sin cobertura no equivale a ausencia de restricciones o amenaza. La consulta no sustituye concepto de uso del suelo, licencia ni estudio de riesgo.</p></section>
+  </div>
+  <footer class="report-actions"><button id="jpg" class="button outline" disabled>Mapa JPG</button><button id="pdf" class="button primary" disabled>Reporte PDF</button><button id="csv" class="button outline" disabled>Tabla CSV</button></footer>
+ </aside>
+</main>
+<dialog id="about-dialog"><form method="dialog"><div class="dialog-head"><h2>Fuentes, metodología y alcance</h2><button class="icon-btn" value="close" aria-label="Cerrar">×</button></div><div id="about-content"></div><button class="button primary" value="close">Cerrar</button></form></dialog>
+<noscript>Activa JavaScript para utilizar el geoportal.</noscript>
+</body>
+</html>
